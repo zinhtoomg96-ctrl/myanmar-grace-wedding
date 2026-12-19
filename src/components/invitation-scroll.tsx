@@ -20,10 +20,10 @@ const CARD_REVEAL = {
 };
 
 const COUNTDOWN_UNITS = [
-  { key: "days", left: "25.5%" },
-  { key: "hours", left: "42.2%" },
-  { key: "minutes", left: "58.8%" },
-  { key: "seconds", left: "75.5%" },
+  { key: "days", left: "21.0%" },
+  { key: "hours", left: "40.5%" },
+  { key: "minutes", left: "59.5%" },
+  { key: "seconds", left: "79.0%" },
 ] as const;
 
 function face(language: Language) {
@@ -68,6 +68,21 @@ function fadeUp(reduce: boolean) {
       transition: { duration: reduce ? 0 : REVEAL_DURATION, ease: inkEase },
     },
   };
+}
+
+function rsvpRowReveal(reduce: boolean, order = 0) {
+  return {
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.05 },
+    transition: reduce
+      ? { duration: 0 }
+      : {
+          duration: 0.85,
+          delay: order * 0.065,
+          ease: inkEase,
+        },
+  } as const;
 }
 
 function venueLine(reduce: boolean, order = 0) {
@@ -532,7 +547,7 @@ export function InvitationScroll({
                   key={unit.key}
                   style={{
                     position: "absolute",
-                    top: "56.2%",
+                    top: "59.5%",
                     left: unit.left,
                     transform: "translate(-50%, -50%)",
                   }}
@@ -571,20 +586,22 @@ export function InvitationScroll({
         >
           <motion.div
             className="relative z-10 mx-auto flex min-h-[calc(100dvh-3rem)] w-full flex-col overflow-hidden rounded-3xl border border-[#C9A25E]/40 bg-[#F8F1E5] px-[8%] pb-20 pt-16 shadow-[inset_0_0_0_4px_#F8F1E5,inset_0_0_0_5px_rgba(201,162,94,0.4)]"
-            initial={reduce ? false : "hidden"}
-            whileInView="visible"
+            initial={reduce ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.08 }}
-            variants={staggerParent(reduce)}
+            transition={
+              reduce ? { duration: 0 } : { duration: 0.85, ease: "easeOut" }
+            }
           >
             <RsvpFiligree />
             <motion.p
-              variants={fadeUp(reduce)}
+              {...rsvpRowReveal(reduce, 0)}
               className={`relative z-10 mx-auto mb-3 max-w-full rounded-full border border-[#b08948]/50 bg-[#FFF8E7]/88 px-3 py-1.5 text-center text-[0.68rem] leading-relaxed text-[#6E1D2A] ${script}`}
             >
               {text.rsvpDeadline}
             </motion.p>
             <motion.h2
-              variants={fadeUp(reduce)}
+              {...rsvpRowReveal(reduce, 1)}
               className={`relative z-10 mb-3 text-center text-lg leading-relaxed text-[#6E1D2A] ${script}`}
             >
               {text.rsvpTitle}
@@ -592,9 +609,9 @@ export function InvitationScroll({
 
             {isSubmitted || isDuplicate || deadlineClosed ? (
               <motion.p
-                initial={reduce ? false : { opacity: 0, y: 24 }}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduce ? 0 : REVEAL_DURATION, ease: inkEase }}
+                transition={{ duration: reduce ? 0 : 0.85, ease: inkEase }}
                 className={`relative z-10 rounded-xl border border-[#b08948]/50 bg-[#FFF8E7]/90 p-5 text-center leading-relaxed ${script}`}
               >
                 {deadlineClosed && !isSubmitted && !isDuplicate
@@ -604,12 +621,11 @@ export function InvitationScroll({
                     : text.thanks}
               </motion.p>
             ) : (
-              <motion.form
-                variants={staggerParent(reduce)}
+              <form
                 className="relative z-10 space-y-2.5"
                 onSubmit={onReply}
               >
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 2)} className={`block text-xs ${script}`}>
                   {text.fullName}
                   <input
                     className="gold-field mt-1 !py-2"
@@ -618,7 +634,7 @@ export function InvitationScroll({
                     autoComplete="name"
                   />
                 </motion.label>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 3)} className={`block text-xs ${script}`}>
                   {text.phone}
                   <input
                     className="gold-field mt-1 !py-2"
@@ -628,7 +644,7 @@ export function InvitationScroll({
                     autoComplete="tel"
                   />
                 </motion.label>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 4)} className={`block text-xs ${script}`}>
                   {text.email}
                   <input
                     className="gold-field mt-1 !py-2"
@@ -640,7 +656,7 @@ export function InvitationScroll({
                   />
                 </motion.label>
                 <motion.div
-                  variants={fadeUp(reduce)}
+                  {...rsvpRowReveal(reduce, 5)}
                   className="grid grid-cols-2 gap-2"
                 >
                   <label className={`gold-choice items-start text-[0.68rem] leading-snug ${script}`}>
@@ -653,7 +669,7 @@ export function InvitationScroll({
                   </label>
                 </motion.div>
                 <motion.div
-                  variants={fadeUp(reduce)}
+                  {...rsvpRowReveal(reduce, 6)}
                   className="grid gap-2"
                 >
                   <label className={`gold-choice text-[0.72rem] ${script}`}>
@@ -665,7 +681,7 @@ export function InvitationScroll({
                     {text.decline}
                   </label>
                 </motion.div>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 7)} className={`block text-xs ${script}`}>
                   {text.accompanying}
                   <textarea
                     className="gold-field mt-1 min-h-[3.4rem] resize-y !py-2"
@@ -675,7 +691,7 @@ export function InvitationScroll({
                     onChange={(event) => setCompany(event.target.value)}
                   />
                 </motion.label>
-                <motion.fieldset variants={fadeUp(reduce)} className="grid grid-cols-2 gap-2">
+                <motion.fieldset {...rsvpRowReveal(reduce, 8)} className="grid grid-cols-2 gap-2">
                   <legend className={`col-span-2 mb-1 text-xs ${script}`}>
                     {text.children}
                   </legend>
@@ -708,10 +724,14 @@ export function InvitationScroll({
                     <motion.div
                       key="child-details"
                       className="overflow-hidden"
-                      initial={reduce ? false : { opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                      transition={{ duration: reduce ? 0 : 0.35, ease: inkEase }}
+                      initial={reduce ? false : { opacity: 0, y: 18, height: 0 }}
+                      animate={{ opacity: 1, y: 0, height: "auto" }}
+                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: 18, height: 0 }}
+                      transition={{
+                        duration: reduce ? 0 : 0.85,
+                        delay: reduce ? 0 : 0.065,
+                        ease: inkEase,
+                      }}
                     >
                       <label className={`block text-xs ${script}`}>
                         {text.childDetails}
@@ -728,7 +748,7 @@ export function InvitationScroll({
                     </motion.div>
                   ) : null}
                 </AnimatePresence>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 9)} className={`block text-xs ${script}`}>
                   {text.guestCount}
                   <input
                     className="gold-field mt-1 tabular-nums !py-2"
@@ -738,7 +758,7 @@ export function InvitationScroll({
                     aria-live="polite"
                   />
                 </motion.label>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 10)} className={`block text-xs ${script}`}>
                   {text.diet}
                   <input
                     className="gold-field mt-1 !py-2"
@@ -746,7 +766,7 @@ export function InvitationScroll({
                     placeholder={text.dietHint}
                   />
                 </motion.label>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.label {...rsvpRowReveal(reduce, 11)} className={`block text-xs ${script}`}>
                   {text.wishes}
                   <textarea
                     className="gold-field mt-1 min-h-[4.4rem] resize-y !py-2"
@@ -754,16 +774,16 @@ export function InvitationScroll({
                   />
                 </motion.label>
                 <motion.button
-                  variants={fadeUp(reduce)}
+                  {...rsvpRowReveal(reduce, 12)}
                   type="submit"
                   className={`gold-button w-full text-sm ${script}`}
                 >
                   {text.send}
                 </motion.button>
-              </motion.form>
+              </form>
             )}
             <motion.p
-              variants={fadeUp(reduce)}
+              {...rsvpRowReveal(reduce, 13)}
               className={`relative z-10 mt-5 whitespace-pre-line text-center text-[0.72rem] leading-relaxed text-[#6E1D2A] ${script}`}
             >
               {text.arrivalNote}

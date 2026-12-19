@@ -39,11 +39,14 @@ export function OpeningGate({
   const openedRef = useRef(false);
   const videoHasStartedRef = useRef(false);
   const fadeTimerRef = useRef<number | null>(null);
+  const namesFadeTimerRef = useRef<number | null>(null);
 
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [isOpeningDone, setIsOpeningDone] = useState(false);
   const [coverVisible, setCoverVisible] = useState(true);
   const [overlayOpacity, setOverlayOpacity] = useState(1);
+  const [namesFading, setNamesFading] = useState(false);
+  const [namesGone, setNamesGone] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -52,6 +55,10 @@ export function OpeningGate({
       if (fadeTimerRef.current !== null) {
         window.clearTimeout(fadeTimerRef.current);
         fadeTimerRef.current = null;
+      }
+      if (namesFadeTimerRef.current !== null) {
+        window.clearTimeout(namesFadeTimerRef.current);
+        namesFadeTimerRef.current = null;
       }
     };
   }, []);
@@ -122,6 +129,14 @@ export function OpeningGate({
     if (phase !== "locked") return;
     hasStartedPlayRef.current = true;
     onUnlock();
+    setNamesFading(true);
+    if (namesFadeTimerRef.current !== null) {
+      window.clearTimeout(namesFadeTimerRef.current);
+    }
+    namesFadeTimerRef.current = window.setTimeout(() => {
+      namesFadeTimerRef.current = null;
+      setNamesGone(true);
+    }, reduce ? 0 : 700);
 
     if (reduce) {
       onOpen();
@@ -197,25 +212,33 @@ export function OpeningGate({
             ) : null}
 
             {coverVisible && !isOpeningDone ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={weddingConfig.assets.opening}
+                alt=""
+                className="pointer-events-none absolute inset-0 z-[60] h-full w-full object-contain opacity-100"
+              />
+            ) : null}
+
+            {!namesGone && !isOpeningDone ? (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={weddingConfig.assets.opening}
-                  alt=""
-                  className="pointer-events-none absolute inset-0 z-[60] h-full w-full object-contain opacity-100"
-                />
                 <span
                   className="font-script pointer-events-none m-0 leading-none"
                   style={{
                     position: "absolute",
                     top: "33.5%",
                     left: "34%",
-                    transform: "translate(-50%, -50%)",
+                    transform: namesFading
+                      ? "translate(-50%, -50%) scale(1.08)"
+                      : "translate(-50%, -50%) scale(1)",
                     color: "#FFF5DC",
                     fontSize: "clamp(28px, 8.4vw, 42px)",
                     textShadow:
                       "0 0 14px rgba(255, 214, 150, 0.95), 0 2px 10px rgba(90, 32, 18, 0.45)",
                     zIndex: 61,
+                    opacity: namesFading ? 0 : 1,
+                    filter: namesFading ? "blur(4px)" : "blur(0px)",
+                    transition: "all 700ms ease-out",
                   }}
                 >
                   {weddingConfig.groomName}
@@ -226,12 +249,17 @@ export function OpeningGate({
                     position: "absolute",
                     top: "33.5%",
                     left: "66%",
-                    transform: "translate(-50%, -50%)",
+                    transform: namesFading
+                      ? "translate(-50%, -50%) scale(1.08)"
+                      : "translate(-50%, -50%) scale(1)",
                     color: "#FFF5DC",
                     fontSize: "clamp(28px, 8.4vw, 42px)",
                     textShadow:
                       "0 0 14px rgba(255, 214, 150, 0.95), 0 2px 10px rgba(90, 32, 18, 0.45)",
                     zIndex: 61,
+                    opacity: namesFading ? 0 : 1,
+                    filter: namesFading ? "blur(4px)" : "blur(0px)",
+                    transition: "all 700ms ease-out",
                   }}
                 >
                   {weddingConfig.brideName}
