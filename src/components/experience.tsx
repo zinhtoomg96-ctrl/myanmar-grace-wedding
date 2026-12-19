@@ -159,7 +159,7 @@ export function Experience() {
   }
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#F4E6D4]">
+    <div className="min-h-[100dvh] w-full bg-[#F8F1E5]">
       <audio
         ref={audioRef}
         src={weddingConfig.assets.music}

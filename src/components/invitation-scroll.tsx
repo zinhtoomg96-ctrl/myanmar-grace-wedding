@@ -15,15 +15,15 @@ const STAGGER = 0.1;
 const VENUE_STAGGER = 0.15;
 const VENUE_REVEAL_Y = 20;
 const CARD_REVEAL = {
-  duration: 0.8,
+  duration: 0.85,
   ease: "easeOut" as const,
 };
 
 const COUNTDOWN_UNITS = [
-  { key: "days", left: "24.2%" },
-  { key: "hours", left: "41.5%" },
+  { key: "days", left: "25.5%" },
+  { key: "hours", left: "42.2%" },
   { key: "minutes", left: "58.8%" },
-  { key: "seconds", left: "76.2%" },
+  { key: "seconds", left: "75.5%" },
 ] as const;
 
 function face(language: Language) {
@@ -52,7 +52,7 @@ function staggerParent(reduce: boolean, stagger = STAGGER) {
 
 function cardReveal(reduce: boolean) {
   return {
-    initial: reduce ? false : { opacity: 0, y: 28, scale: 0.98 },
+    initial: reduce ? false : { opacity: 0, y: 32, scale: 0.97 },
     whileInView: { opacity: 1, y: 0, scale: 1 },
     viewport: { once: true, amount: 0.18 },
     transition: reduce ? { duration: 0 } : CARD_REVEAL,
@@ -113,6 +113,50 @@ function SectionFeathers() {
       <div className="section-feather section-feather-top" aria-hidden />
       <div className="section-feather section-feather-bottom" aria-hidden />
     </>
+  );
+}
+
+function RsvpFiligree() {
+  const corner = weddingConfig.assets.filigreeCorner;
+  const lotus = weddingConfig.assets.filigreeLotus;
+  return (
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-3xl" aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={corner} alt="" className="absolute left-2 top-2 h-[4.4rem] w-[4.4rem] object-contain" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={corner}
+        alt=""
+        className="absolute right-2 top-2 h-[4.4rem] w-[4.4rem] object-contain"
+        style={{ transform: "scaleX(-1)" }}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={corner}
+        alt=""
+        className="absolute bottom-2 left-2 h-[4.4rem] w-[4.4rem] object-contain"
+        style={{ transform: "scaleY(-1)" }}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={corner}
+        alt=""
+        className="absolute bottom-2 right-2 h-[4.4rem] w-[4.4rem] object-contain"
+        style={{ transform: "scale(-1)" }}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={lotus}
+        alt=""
+        className="absolute left-1/2 top-3 h-8 w-[68%] -translate-x-1/2 object-contain"
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={lotus}
+        alt=""
+        className="absolute bottom-3 left-1/2 h-8 w-[68%] -translate-x-1/2 object-contain"
+      />
+    </div>
   );
 }
 
@@ -202,9 +246,9 @@ export function InvitationScroll({
   }
 
   return (
-    <article className="relative z-10 mx-auto w-full max-w-[480px] overflow-x-clip bg-[#F4E6D4] text-[#6e1d2a] shadow-[0_0_40px_rgba(110,29,42,0.12)]">
+    <article className="relative z-10 mx-auto w-full max-w-[480px] overflow-x-clip bg-[#F8F1E5] text-[#6e1d2a] shadow-[0_0_40px_rgba(110,29,42,0.12)]">
       <section
-        className="relative mx-auto flex h-[100dvh] w-full max-w-[480px] items-center justify-center overflow-hidden bg-[#F4E6D4]"
+        className="relative mx-auto flex h-[100dvh] w-full max-w-[480px] items-center justify-center overflow-hidden bg-[#F8F1E5]"
         aria-label={`${weddingConfig.groomName} & ${weddingConfig.brideName}`}
         id="intro"
       >
@@ -256,10 +300,14 @@ export function InvitationScroll({
       >
         <section
           id="invitation"
-          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden"
+          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden bg-[#F8F1E5] px-3 py-5"
         >
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-16 bg-gradient-to-b from-[#F8F1E5] to-transparent"
+            aria-hidden
+          />
           <motion.div
-            className="relative min-h-[100dvh] w-full"
+            className="relative min-h-[calc(100dvh-2.5rem)] w-full overflow-hidden rounded-[1.6rem]"
             {...cardReveal(reduce)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -270,7 +318,7 @@ export function InvitationScroll({
             />
             <motion.div
               key={`invitation-${language}`}
-              className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col items-center justify-center px-[14%] py-[16%] text-center"
+              className="relative z-10 mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full flex-col items-center justify-center px-[14%] py-[16%] text-center"
               initial={reduce ? false : "hidden"}
               whileInView="visible"
               viewport={{ once: true, amount: 0.18 }}
@@ -301,17 +349,21 @@ export function InvitationScroll({
               </motion.p>
             </motion.div>
           </motion.div>
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#F8F1E5] to-transparent"
+            aria-hidden
+          />
         </section>
 
         <section
           id="venue"
-          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden bg-[#F4E6D4]"
+          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden bg-[#F8F1E5]"
         >
           <SectionFeathers />
           <div className="relative z-10 flex min-h-[100dvh] flex-col">
             <motion.div
-              className="relative h-[42dvh] w-full overflow-hidden"
-              initial={reduce ? false : { opacity: 0, y: 28, scale: 0.96 }}
+              className="relative mx-3 mt-4 h-[42dvh] w-[calc(100%-1.5rem)] overflow-hidden rounded-[1.4rem]"
+              initial={reduce ? false : { opacity: 0, y: 32, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.28 }}
               transition={
@@ -324,7 +376,8 @@ export function InvitationScroll({
                 alt=""
                 className="h-full w-full object-cover object-center"
               />
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4E6D4] to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#F8F1E5]/80 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F8F1E5] to-transparent" />
             </motion.div>
 
             <motion.div
@@ -414,7 +467,7 @@ export function InvitationScroll({
 
         <section
           id="gallery"
-          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden bg-[#F4E6D4] px-5 py-16"
+          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden bg-[#F8F1E5] px-5 py-16"
         >
           <SectionFeathers />
           <motion.div
@@ -455,7 +508,7 @@ export function InvitationScroll({
 
         <section
           id="countdown"
-          className="relative mx-auto w-full overflow-hidden bg-[#F4E6D4] py-6"
+          className="relative mx-auto w-full overflow-hidden bg-[#F8F1E5] py-6"
           aria-label={text.countdownTitle}
         >
           <motion.div
@@ -479,7 +532,7 @@ export function InvitationScroll({
                   key={unit.key}
                   style={{
                     position: "absolute",
-                    top: "52.5%",
+                    top: "56.2%",
                     left: unit.left,
                     transform: "translate(-50%, -50%)",
                   }}
@@ -517,21 +570,22 @@ export function InvitationScroll({
           className="relative mx-auto min-h-[100dvh] w-full overflow-x-hidden bg-[#F8F1E5] px-3 py-6"
         >
           <motion.div
-            className="relative z-10 mx-auto flex min-h-[calc(100dvh-3rem)] w-full flex-col rounded-3xl border border-[#C9A25E]/40 bg-[#F8F1E5] px-[8%] pb-16 pt-12 shadow-[inset_0_0_0_4px_#F8F1E5,inset_0_0_0_5px_rgba(201,162,94,0.4)]"
+            className="relative z-10 mx-auto flex min-h-[calc(100dvh-3rem)] w-full flex-col overflow-hidden rounded-3xl border border-[#C9A25E]/40 bg-[#F8F1E5] px-[8%] pb-20 pt-16 shadow-[inset_0_0_0_4px_#F8F1E5,inset_0_0_0_5px_rgba(201,162,94,0.4)]"
             initial={reduce ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.08 }}
             variants={staggerParent(reduce)}
           >
+            <RsvpFiligree />
             <motion.p
               variants={fadeUp(reduce)}
-              className={`mx-auto mb-3 max-w-full rounded-full border border-[#b08948]/50 bg-[#FFF8E7]/88 px-3 py-1.5 text-center text-[0.68rem] leading-relaxed text-[#6E1D2A] ${script}`}
+              className={`relative z-10 mx-auto mb-3 max-w-full rounded-full border border-[#b08948]/50 bg-[#FFF8E7]/88 px-3 py-1.5 text-center text-[0.68rem] leading-relaxed text-[#6E1D2A] ${script}`}
             >
               {text.rsvpDeadline}
             </motion.p>
             <motion.h2
               variants={fadeUp(reduce)}
-              className={`mb-3 text-center text-lg leading-relaxed text-[#6E1D2A] ${script}`}
+              className={`relative z-10 mb-3 text-center text-lg leading-relaxed text-[#6E1D2A] ${script}`}
             >
               {text.rsvpTitle}
             </motion.h2>
@@ -541,7 +595,7 @@ export function InvitationScroll({
                 initial={reduce ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduce ? 0 : REVEAL_DURATION, ease: inkEase }}
-                className={`rounded-xl border border-[#b08948]/50 bg-[#FFF8E7]/90 p-5 text-center leading-relaxed ${script}`}
+                className={`relative z-10 rounded-xl border border-[#b08948]/50 bg-[#FFF8E7]/90 p-5 text-center leading-relaxed ${script}`}
               >
                 {deadlineClosed && !isSubmitted && !isDuplicate
                   ? text.closed
@@ -552,7 +606,7 @@ export function InvitationScroll({
             ) : (
               <motion.form
                 variants={staggerParent(reduce)}
-                className="space-y-2.5"
+                className="relative z-10 space-y-2.5"
                 onSubmit={onReply}
               >
                 <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
@@ -710,7 +764,7 @@ export function InvitationScroll({
             )}
             <motion.p
               variants={fadeUp(reduce)}
-              className={`mt-5 whitespace-pre-line text-center text-[0.72rem] leading-relaxed text-[#6E1D2A] ${script}`}
+              className={`relative z-10 mt-5 whitespace-pre-line text-center text-[0.72rem] leading-relaxed text-[#6E1D2A] ${script}`}
             >
               {text.arrivalNote}
             </motion.p>

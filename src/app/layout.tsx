@@ -82,7 +82,7 @@ export default function RootLayout({
       lang="my"
       className={`${garamond.variable} ${cinzel.variable} ${greatVibes.variable} ${notoMyanmar.variable} ${padauk.variable} ${mincho.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F4E6D4]">{children}</body>
+      <body className="min-h-full bg-[#F8F1E5]">{children}</body>
     </html>
   );
 }

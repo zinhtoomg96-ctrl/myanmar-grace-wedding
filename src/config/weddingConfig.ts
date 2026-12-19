@@ -90,6 +90,8 @@ export const weddingConfig = {
     invitation: "/images/invitation.png",
     venue: "/images/venue.png",
     countdown: "/images/time.jpeg",
+    filigreeCorner: "/images/filigree-corner.png",
+    filigreeLotus: "/images/filigree-lotus.png",
     envelopeOpen: "/videos/envelope-open.mp4",
     music: "/audio/bgm.mp3",
     gallery: [

@@ -4,7 +4,7 @@ import { weddingConfig } from "@/config/weddingConfig";
 
 export function HeroScene({ languageDate }: { languageDate?: string }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#F4E6D4]">
+    <div className="relative h-full w-full overflow-hidden bg-[#F8F1E5]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={weddingConfig.assets.hero}
@@ -25,7 +25,7 @@ export function HeroScene({ languageDate }: { languageDate?: string }) {
           transform: "translate(-50%, -50%)",
           borderRadius: "24px",
           objectFit: "cover",
-          objectPosition: "center 12%",
+          objectPosition: "center 0%",
           pointerEvents: "none",
         }}
       />
@@ -34,7 +34,7 @@ export function HeroScene({ languageDate }: { languageDate?: string }) {
         className="pointer-events-none m-0"
         style={{
           position: "absolute",
-          top: "81.2%",
+          top: "83.2%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           whiteSpace: "nowrap",
@@ -51,14 +51,14 @@ export function HeroScene({ languageDate }: { languageDate?: string }) {
       </span>
 
       <p
-        className="font-padauk pointer-events-none m-0 max-w-[90%] text-center text-[0.82rem] leading-relaxed text-[#6E1D2A] sm:text-[0.92rem]"
+        className="font-padauk pointer-events-none m-0 max-w-[90%] text-center text-[0.72rem] text-[#6E1D2A] sm:text-[0.8rem]"
         style={{
           position: "absolute",
-          top: "87.25%",
+          top: "88.15%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           whiteSpace: "nowrap",
-          lineHeight: 1.15,
+          lineHeight: 1,
           textShadow: "0 1px 8px rgba(255, 244, 226, 0.95)",
         }}
       >

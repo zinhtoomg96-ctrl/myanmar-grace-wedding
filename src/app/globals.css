@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4e6d4;
+  --background: #f8f1e5;
   --foreground: #6e1d2a;
-  --grace-cream: #f4e6d4;
+  --grace-cream: #f8f1e5;
   --grace-burgundy: #6e1d2a;
   --grace-ink: #7a202e;
   --grace-gold: #b08948;
@@ -24,7 +24,7 @@
 
 html,
 body {
-  background: #f4e6d4;
+  background: #f8f1e5;
   color: var(--foreground);
   font-family: var(--font-display);
 }
@@ -157,7 +157,7 @@ body {
   width: 8px;
   border-radius: 999px;
   background: #c4a15a;
-  box-shadow: 0 0 0 4px #f4e6d4;
+  box-shadow: 0 0 0 4px #f8f1e5;
 }
 
 .countdown-figure {
@@ -181,9 +181,9 @@ body {
   top: 0;
   background: linear-gradient(
     to bottom,
-    #f4e6d4 0%,
-    rgba(244, 230, 212, 0.72) 42%,
-    rgba(244, 230, 212, 0) 100%
+    #f8f1e5 0%,
+    rgba(248, 241, 229, 0.78) 42%,
+    rgba(248, 241, 229, 0) 100%
   );
 }
 
@@ -191,9 +191,9 @@ body {
   bottom: 0;
   background: linear-gradient(
     to top,
-    #f4e6d4 0%,
-    rgba(244, 230, 212, 0.72) 42%,
-    rgba(244, 230, 212, 0) 100%
+    #f8f1e5 0%,
+    rgba(248, 241, 229, 0.78) 42%,
+    rgba(248, 241, 229, 0) 100%
   );
 }
 
