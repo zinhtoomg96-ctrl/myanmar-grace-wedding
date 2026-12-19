@@ -1,10 +1,31 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { weddingConfig } from "@/config/weddingConfig";
 
 type Phase = "locked" | "revealing" | "open";
+
+const BALLOON_SPARKLES = [
+  { left: "8%", top: "62%", size: 3, delay: "0ms", drift: "-10px" },
+  { left: "16%", top: "48%", size: 4, delay: "40ms", drift: "8px" },
+  { left: "24%", top: "70%", size: 3, delay: "70ms", drift: "-6px" },
+  { left: "31%", top: "38%", size: 5, delay: "20ms", drift: "12px" },
+  { left: "38%", top: "58%", size: 3, delay: "55ms", drift: "-14px" },
+  { left: "45%", top: "44%", size: 4, delay: "35ms", drift: "6px" },
+  { left: "52%", top: "66%", size: 3, delay: "65ms", drift: "-8px" },
+  { left: "58%", top: "36%", size: 5, delay: "15ms", drift: "10px" },
+  { left: "64%", top: "54%", size: 3, delay: "75ms", drift: "-12px" },
+  { left: "71%", top: "42%", size: 4, delay: "25ms", drift: "7px" },
+  { left: "78%", top: "64%", size: 3, delay: "50ms", drift: "-5px" },
+  { left: "86%", top: "50%", size: 4, delay: "45ms", drift: "9px" },
+  { left: "12%", top: "32%", size: 3, delay: "80ms", drift: "-9px" },
+  { left: "28%", top: "28%", size: 4, delay: "60ms", drift: "11px" },
+  { left: "48%", top: "24%", size: 3, delay: "10ms", drift: "-7px" },
+  { left: "67%", top: "30%", size: 4, delay: "30ms", drift: "5px" },
+  { left: "82%", top: "26%", size: 3, delay: "85ms", drift: "-11px" },
+  { left: "41%", top: "74%", size: 3, delay: "40ms", drift: "4px" },
+] as const;
 
 function silenceVideo(video: HTMLVideoElement | null) {
   if (!video) return;
@@ -40,6 +61,7 @@ export function OpeningGate({
   const videoHasStartedRef = useRef(false);
   const fadeTimerRef = useRef<number | null>(null);
   const namesFadeTimerRef = useRef<number | null>(null);
+  const sparkleTimerRef = useRef<number | null>(null);
 
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [isOpeningDone, setIsOpeningDone] = useState(false);
@@ -47,6 +69,7 @@ export function OpeningGate({
   const [overlayOpacity, setOverlayOpacity] = useState(1);
   const [namesFading, setNamesFading] = useState(false);
   const [namesGone, setNamesGone] = useState(false);
+  const [sparkleBurst, setSparkleBurst] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -59,6 +82,10 @@ export function OpeningGate({
       if (namesFadeTimerRef.current !== null) {
         window.clearTimeout(namesFadeTimerRef.current);
         namesFadeTimerRef.current = null;
+      }
+      if (sparkleTimerRef.current !== null) {
+        window.clearTimeout(sparkleTimerRef.current);
+        sparkleTimerRef.current = null;
       }
     };
   }, []);
@@ -137,6 +164,17 @@ export function OpeningGate({
       namesFadeTimerRef.current = null;
       setNamesGone(true);
     }, reduce ? 0 : 700);
+
+    if (!reduce) {
+      setSparkleBurst(true);
+      if (sparkleTimerRef.current !== null) {
+        window.clearTimeout(sparkleTimerRef.current);
+      }
+      sparkleTimerRef.current = window.setTimeout(() => {
+        sparkleTimerRef.current = null;
+        setSparkleBurst(false);
+      }, 900);
+    }
 
     if (reduce) {
       onOpen();
@@ -220,6 +258,28 @@ export function OpeningGate({
               />
             ) : null}
 
+            {sparkleBurst && !isOpeningDone ? (
+              <div className="balloon-sparkle-burst" aria-hidden>
+                <div className="balloon-sparkle-shimmer" />
+                {BALLOON_SPARKLES.map((sparkle, index) => (
+                  <span
+                    key={index}
+                    className="balloon-sparkle"
+                    style={
+                      {
+                        left: sparkle.left,
+                        top: sparkle.top,
+                        width: sparkle.size,
+                        height: sparkle.size,
+                        animationDelay: sparkle.delay,
+                        "--sparkle-drift": sparkle.drift,
+                      } as CSSProperties
+                    }
+                  />
+                ))}
+              </div>
+            ) : null}
+
             {!namesGone && !isOpeningDone ? (
               <>
                 <span
@@ -229,16 +289,17 @@ export function OpeningGate({
                     top: "33.5%",
                     left: "34%",
                     transform: namesFading
-                      ? "translate(-50%, -50%) scale(1.08)"
-                      : "translate(-50%, -50%) scale(1)",
+                      ? "translate(-50%, calc(-50% - 18px))"
+                      : "translate(-50%, -50%)",
                     color: "#FFF5DC",
                     fontSize: "clamp(28px, 8.4vw, 42px)",
                     textShadow:
                       "0 0 14px rgba(255, 214, 150, 0.95), 0 2px 10px rgba(90, 32, 18, 0.45)",
-                    zIndex: 61,
+                    zIndex: 64,
                     opacity: namesFading ? 0 : 1,
-                    filter: namesFading ? "blur(4px)" : "blur(0px)",
-                    transition: "all 700ms ease-out",
+                    filter: namesFading ? "blur(6px)" : "blur(0px)",
+                    transition:
+                      "opacity 700ms ease-out, transform 700ms ease-out, filter 700ms ease-out",
                   }}
                 >
                   {weddingConfig.groomName}
@@ -250,16 +311,17 @@ export function OpeningGate({
                     top: "33.5%",
                     left: "66%",
                     transform: namesFading
-                      ? "translate(-50%, -50%) scale(1.08)"
-                      : "translate(-50%, -50%) scale(1)",
+                      ? "translate(-50%, calc(-50% - 18px))"
+                      : "translate(-50%, -50%)",
                     color: "#FFF5DC",
                     fontSize: "clamp(28px, 8.4vw, 42px)",
                     textShadow:
                       "0 0 14px rgba(255, 214, 150, 0.95), 0 2px 10px rgba(90, 32, 18, 0.45)",
-                    zIndex: 61,
+                    zIndex: 64,
                     opacity: namesFading ? 0 : 1,
-                    filter: namesFading ? "blur(4px)" : "blur(0px)",
-                    transition: "all 700ms ease-out",
+                    filter: namesFading ? "blur(6px)" : "blur(0px)",
+                    transition:
+                      "opacity 700ms ease-out, transform 700ms ease-out, filter 700ms ease-out",
                   }}
                 >
                   {weddingConfig.brideName}

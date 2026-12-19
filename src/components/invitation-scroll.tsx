@@ -20,10 +20,10 @@ const CARD_REVEAL = {
 };
 
 const COUNTDOWN_UNITS = [
-  { key: "days", left: "21.0%" },
-  { key: "hours", left: "40.5%" },
-  { key: "minutes", left: "59.5%" },
-  { key: "seconds", left: "79.0%" },
+  { key: "days", left: "19.2%" },
+  { key: "hours", left: "39.7%" },
+  { key: "minutes", left: "60.3%" },
+  { key: "seconds", left: "80.8%" },
 ] as const;
 
 function face(language: Language) {
