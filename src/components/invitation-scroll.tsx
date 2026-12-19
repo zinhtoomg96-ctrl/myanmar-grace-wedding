@@ -20,10 +20,10 @@ const CARD_REVEAL = {
 };
 
 const COUNTDOWN_UNITS = [
-  { key: "days", left: "28.5%" },
-  { key: "hours", left: "43.0%" },
-  { key: "minutes", left: "57.2%" },
-  { key: "seconds", left: "71.5%" },
+  { key: "days", left: "24.2%" },
+  { key: "hours", left: "41.5%" },
+  { key: "minutes", left: "58.8%" },
+  { key: "seconds", left: "76.2%" },
 ] as const;
 
 function face(language: Language) {
@@ -225,10 +225,10 @@ export function InvitationScroll({
           />
           <button
             type="button"
-            className={`border border-[#b08948]/60 bg-[#FFF8E7]/88 px-5 py-2 text-[#6E1D2A] shadow-sm backdrop-blur-sm rounded-full ${script}`}
+            className={`border border-[#b08948]/60 bg-[#FFF8E7]/88 px-4 py-1 text-[0.72rem] leading-none text-[#6E1D2A] shadow-sm backdrop-blur-sm rounded-full ${script}`}
             style={{
               position: "absolute",
-              bottom: "2.5%",
+              bottom: "5.2%",
               left: "50%",
               transform: "translateX(-50%)",
               zIndex: 30,
@@ -479,7 +479,7 @@ export function InvitationScroll({
                   key={unit.key}
                   style={{
                     position: "absolute",
-                    top: "55.5%",
+                    top: "52.5%",
                     left: unit.left,
                     transform: "translate(-50%, -50%)",
                   }}
@@ -487,8 +487,9 @@ export function InvitationScroll({
                   <motion.p
                     className="countdown-figure font-display font-bold text-[#6E1D2A]"
                     style={{
-                      fontSize: "28px",
+                      fontSize: "26px",
                       fontWeight: 700,
+                      color: "#6E1D2A",
                     }}
                     initial={reduce ? false : { opacity: 0, y: 22 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -513,20 +514,10 @@ export function InvitationScroll({
 
         <section
           id="rsvp"
-          className="relative mx-auto min-h-[100dvh] w-full overflow-x-hidden"
+          className="relative mx-auto min-h-[100dvh] w-full overflow-x-hidden bg-[#F8F1E5] px-3 py-6"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={weddingConfig.assets.hero}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-[#F8EFE3]/28"
-            aria-hidden
-          />
           <motion.div
-            className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col px-[8%] pb-16 pt-16"
+            className="relative z-10 mx-auto flex min-h-[calc(100dvh-3rem)] w-full flex-col rounded-3xl border border-[#C9A25E]/40 bg-[#F8F1E5] px-[8%] pb-16 pt-12 shadow-[inset_0_0_0_4px_#F8F1E5,inset_0_0_0_5px_rgba(201,162,94,0.4)]"
             initial={reduce ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.08 }}
